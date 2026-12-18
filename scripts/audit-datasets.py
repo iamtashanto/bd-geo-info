@@ -91,6 +91,10 @@ def audit(data, manifest):
     expected_official = set(manifest["official_upazila_ids"])
     if len(expected_official) != len(manifest["official_upazila_ids"]) or not expected_official <= upazila_ids:
         errors.append("The official upazila crosswalk contains duplicate or unknown IDs")
+    upazila_websites = {row["id"]: row["url"] for row in upazilas}
+    for entry, website in manifest["upazila_websites"].items():
+        if upazila_websites.get(entry) != website:
+            errors.append(f"Upazila {entry}: government website differs from the audited source")
     counts = {
         "divisions": len(divisions), "districts": len(districts),
         "subdistrict_records": len(upazilas), "official_upazilas": len(expected_official),

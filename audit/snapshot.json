@@ -6,7 +6,7 @@
     "divisions": 8,
     "districts": 64,
     "subdistrict_records": 610,
-    "official_upazilas": 500,
+    "official_upazilas": 503,
     "unions": 4568,
     "postal_codes": 1355,
     "places": 49831
@@ -16,7 +16,7 @@
     "bd-divisions.json": "4c0a8257d92f003644037458052245c8d1834784d96867f15092335faad6edde",
     "bd-places.json": "485e2bed8903b4ac2ffefddabbf1669de4c84d0bb480506b840d50631e99f99e",
     "bd-postcodes.json": "5622863cc108bd2c34c8610a50c107de91825737f737767b72991f64946dca6b",
-    "bd-upazilas.json": "ead1c6e2d55d0f384855c1df0e7120ec4f5ff5b4afc6d51132e91413f2575a68",
+    "bd-upazilas.json": "ee3e156512d44691901e371af3b966b2a9026c0cbb52903a6fdfa18f533bc0ab",
     "unions.json": "52dc45bbe636b7ecd713e98fa8d2173d799fed8b84b33e7e404c20577547ae43"
   },
   "official_upazila_ids": [
@@ -30,6 +30,7 @@
     "8",
     "9",
     "10",
+    "11",
     "12",
     "13",
     "14",
@@ -251,6 +252,7 @@
     "230",
     "231",
     "232",
+    "233",
     "234",
     "235",
     "236",
@@ -513,6 +515,7 @@
     "493",
     "494",
     "495",
+    "496",
     "497",
     "498",
     "499",
@@ -620,7 +623,7 @@
     ]
   },
   "changes": {
-    "administrative_url_updates": 45,
+    "administrative_url_updates": 43,
     "gazette_union_moves": 68,
     "added_unions": 28,
     "added_postal_codes": 31,
@@ -3911,5 +3914,9 @@
     "13411788",
     "13411790",
     "13733139"
-  ]
+  ],
+  "upazila_websites": {
+    "14": "sadarsouth.comilla.gov.bd",
+    "152": "khetlal.joypurhat.gov.bd"
+  }
 }

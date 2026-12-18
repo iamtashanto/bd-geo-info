@@ -26,7 +26,7 @@ Divisions · Districts · Upazilas · Unions · Postcodes — bilingual (EN / �
 
 React UI components are available as an opt-in subpath (`bd-geo-info/react`) so non-React projects never pay the cost of pulling in React.
 
-**Coverage:** 8 divisions · 64 districts · 610 subdistrict lookup entries, including 500 official upazilas · 4,568 unions · 1,355 postcodes · 49,831 named places.
+**Coverage:** 8 divisions · 64 districts · 610 subdistrict lookup entries, including 503 official upazilas · 4,568 unions · 1,355 postcodes · 49,831 named places.
 
 Metropolitan thanas (Dhaka, Chattogram, Rajshahi, Khulna, Sylhet, Rangpur, Gazipur, Narayanganj and Barishal city corporations) are included as thana-level entries. They do not have a rural `union` list.
 

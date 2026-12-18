@@ -1,84 +1,20 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { getDivisions, getDistricts, getUpazilas, getUnions, searchLocations, type LocationSearchResult } from 'bd-geo-info';
+import { useState } from 'react';
+import { useAddressOptions } from './use-address-options';
+import { searchLocations, type LocationSearchResult } from 'bd-geo-info';
 import { RotateCcw, Globe } from 'lucide-react';
 import { CopyButton } from '@/components/docs/copy-button';
 
 type Lang = 'en' | 'bn';
-type Option = { value: string; label: string };
 
 export function LocationPlayground() {
   const [lang, setLang] = useState<Lang>('en');
-  const [divisions, setDivisions] = useState<Option[]>([]);
-  const [districts, setDistricts] = useState<Option[]>([]);
-  const [upazilas, setUpazilas] = useState<Option[]>([]);
-  const [unions, setUnions] = useState<Option[]>([]);
-
-  const [division, setDivision] = useState('');
-  const [district, setDistrict] = useState('');
-  const [upazila, setUpazila] = useState('');
-  const [union, setUnion] = useState('');
+  const { division, district, upazila, union, setDivision, setDistrict, setUpazila, setUnion, divisions, districts, upazilas, unions, loading } = useAddressOptions(lang);
   const [search, setSearch] = useState('');
   const [searchType, setSearchType] = useState<'all' | LocationSearchResult['type']>('all');
 
-  const [loading, setLoading] = useState({ divisions: false, districts: false, upazilas: false, unions: false });
-
-  // Load divisions on mount and lang change
-  useEffect(() => {
-    setLoading((l) => ({ ...l, divisions: true }));
-    getDivisions(lang).then((data) => {
-      setDivisions(data);
-      setLoading((l) => ({ ...l, divisions: false }));
-    });
-    // Reset dependent
-    setDivision('');
-    setDistricts([]);
-    setDistrict('');
-    setUpazilas([]);
-    setUpazila('');
-    setUnions([]);
-    setUnion('');
-  }, [lang]);
-
-  // Load districts when division changes
-  useEffect(() => {
-    if (!division) { setDistricts([]); setDistrict(''); return; }
-    setLoading((l) => ({ ...l, districts: true }));
-    getDistricts(division, lang).then((data) => {
-      setDistricts(data);
-      setDistrict('');
-      setLoading((l) => ({ ...l, districts: false }));
-    });
-    setUpazilas([]); setUpazila(''); setUnions([]); setUnion('');
-  }, [division, lang]);
-
-  // Load upazilas when district changes
-  useEffect(() => {
-    if (!district) { setUpazilas([]); setUpazila(''); return; }
-    setLoading((l) => ({ ...l, upazilas: true }));
-    getUpazilas(district, lang).then((data) => {
-      setUpazilas(data);
-      setUpazila('');
-      setLoading((l) => ({ ...l, upazilas: false }));
-    });
-    setUnions([]); setUnion('');
-  }, [district, lang]);
-
-  // Load unions when upazila changes
-  useEffect(() => {
-    if (!upazila) { setUnions([]); setUnion(''); return; }
-    setLoading((l) => ({ ...l, unions: true }));
-    getUnions(upazila, lang).then((data) => {
-      setUnions(data);
-      setUnion('');
-      setLoading((l) => ({ ...l, unions: false }));
-    });
-  }, [upazila, lang]);
-
-  const reset = () => {
-    setDivision(''); setDistrict(''); setUpazila(''); setUnion('');
-  };
+  const reset = () => setDivision('');
 
   const searchResults = search.trim()
     ? searchLocations({
@@ -140,7 +76,7 @@ export function LocationPlayground() {
               id="location-search"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
-              placeholder="Try Barishal, বরিশাল, Dhaka 1206..."
+              placeholder="Try Barishal, বরিশাল, 1206…"
               className="min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-900"
             />
             <select
@@ -180,11 +116,12 @@ export function LocationPlayground() {
         <div className="space-y-4">
           {/* Division */}
           <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+            <label htmlFor="playground-division" className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
               Division {loading.divisions && <span className="text-indigo-500">Loading...</span>}
             </label>
             <select
               className="select-field"
+              id="playground-division"
               value={division}
               onChange={(e) => setDivision(e.target.value)}
               disabled={loading.divisions}
@@ -198,11 +135,12 @@ export function LocationPlayground() {
 
           {/* District */}
           <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+            <label htmlFor="playground-district" className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
               District {loading.districts && <span className="text-indigo-500">Loading...</span>}
             </label>
             <select
               className="select-field"
+              id="playground-district"
               value={district}
               onChange={(e) => setDistrict(e.target.value)}
               disabled={!division || loading.districts}
@@ -216,11 +154,12 @@ export function LocationPlayground() {
 
           {/* Upazila */}
           <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+            <label htmlFor="playground-upazila" className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
               Upazila / Thana {loading.upazilas && <span className="text-indigo-500">Loading...</span>}
             </label>
             <select
               className="select-field"
+              id="playground-upazila"
               value={upazila}
               onChange={(e) => setUpazila(e.target.value)}
               disabled={!district || loading.upazilas}
@@ -234,11 +173,12 @@ export function LocationPlayground() {
 
           {/* Union */}
           <div>
-            <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+            <label htmlFor="playground-union" className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
               Union {loading.unions && <span className="text-indigo-500">Loading...</span>}
             </label>
             <select
               className="select-field"
+              id="playground-union"
               value={union}
               onChange={(e) => setUnion(e.target.value)}
               disabled={!upazila || loading.unions}

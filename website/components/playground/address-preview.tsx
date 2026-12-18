@@ -1,44 +1,11 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { getDivisions, getDistricts, getUpazilas, getUnions } from 'bd-geo-info';
+import { useAddressOptions } from './use-address-options';
 import { MapPin } from 'lucide-react';
 import { CopyButton } from '@/components/docs/copy-button';
 
-type Option = { value: string; label: string };
-
 export function AddressPreview() {
-  const [divisions, setDivisions] = useState<Option[]>([]);
-  const [districts, setDistricts] = useState<Option[]>([]);
-  const [upazilas, setUpazilas] = useState<Option[]>([]);
-  const [unions, setUnions] = useState<Option[]>([]);
-
-  const [division, setDivision] = useState('');
-  const [district, setDistrict] = useState('');
-  const [upazila, setUpazila] = useState('');
-  const [union, setUnion] = useState('');
-
-  useEffect(() => {
-    getDivisions('en').then(setDivisions);
-  }, []);
-
-  useEffect(() => {
-    if (!division) { setDistricts([]); setDistrict(''); return; }
-    getDistricts(division, 'en').then(setDistricts);
-    setDistrict(''); setUpazilas([]); setUpazila(''); setUnions([]); setUnion('');
-  }, [division]);
-
-  useEffect(() => {
-    if (!district) { setUpazilas([]); setUpazila(''); return; }
-    getUpazilas(district, 'en').then(setUpazilas);
-    setUpazila(''); setUnions([]); setUnion('');
-  }, [district]);
-
-  useEffect(() => {
-    if (!upazila) { setUnions([]); setUnion(''); return; }
-    getUnions(upazila, 'en').then(setUnions);
-    setUnion('');
-  }, [upazila]);
+  const { division, district, upazila, union, setDivision, setDistrict, setUpazila, setUnion, divisions, districts, upazilas, unions, loading } = useAddressOptions('en');
 
   const divisionLabel = divisions.find((d) => d.value === division)?.label || '';
   const districtLabel = districts.find((d) => d.value === district)?.label || '';
@@ -58,6 +25,7 @@ export function AddressPreview() {
       <div className="space-y-3 mb-5">
         <select
           className="select-field text-sm"
+          aria-label="Division"
           value={division}
           onChange={(e) => setDivision(e.target.value)}
         >
@@ -67,9 +35,10 @@ export function AddressPreview() {
 
         <select
           className="select-field text-sm"
+          aria-label="District"
           value={district}
           onChange={(e) => setDistrict(e.target.value)}
-          disabled={!division}
+          disabled={!division || loading.districts}
         >
           <option value="">Select District</option>
           {districts.map((d) => <option key={d.value} value={d.value}>{d.label}</option>)}
@@ -77,9 +46,10 @@ export function AddressPreview() {
 
         <select
           className="select-field text-sm"
+          aria-label="Upazila"
           value={upazila}
           onChange={(e) => setUpazila(e.target.value)}
-          disabled={!district}
+          disabled={!district || loading.upazilas}
         >
           <option value="">Select Upazila</option>
           {upazilas.map((d) => <option key={d.value} value={d.value}>{d.label}</option>)}
@@ -87,6 +57,7 @@ export function AddressPreview() {
 
         <select
           className="select-field text-sm"
+          aria-label="Union"
           value={union}
           onChange={(e) => setUnion(e.target.value)}
           disabled={!upazila || unions.length === 0}

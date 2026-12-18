@@ -1,12 +1,14 @@
+import { createMetadata } from '@/lib/metadata';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CodeBlock } from '@/components/docs/code-block';
 import { ArrowRight } from 'lucide-react';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createMetadata({
   title: 'Examples',
   description: 'Code examples for bd-geo-info — React, Next.js, Vue, Angular, and more.',
-};
+  path: '/examples',
+});
 
 const examples = [
   {

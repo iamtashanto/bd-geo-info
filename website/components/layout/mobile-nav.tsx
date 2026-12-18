@@ -2,17 +2,10 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { X, MapPin, Github, Package } from 'lucide-react';
+import { X, MapPin, GitFork, Package } from 'lucide-react';
 import { useEffect } from 'react';
 
-const navLinks = [
-  { href: '/docs', label: 'Docs' },
-  { href: '/api-reference', label: 'API Reference' },
-  { href: '/playground', label: 'Playground' },
-  { href: '/explorer', label: 'Explorer' },
-  { href: '/changelog', label: 'Changelog' },
-  { href: '/examples', label: 'Examples' },
-];
+import { navLinks } from '@/lib/navigation';
 
 interface MobileNavProps {
   open: boolean;
@@ -34,7 +27,7 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-40 md:hidden">
+    <div id="mobile-navigation" className="fixed inset-0 z-[60] md:hidden">
       {/* Backdrop */}
       <div
         className="fixed inset-0 bg-black/50"
@@ -47,7 +40,7 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
             <MapPin className="w-5 h-5 text-indigo-600" />
             bd-geo-info
           </Link>
-          <button onClick={onClose} className="p-2 rounded-md text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+          <button aria-label="Close menu" onClick={onClose} className="p-2 rounded-md text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -76,7 +69,7 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
             rel="noopener noreferrer"
             className="flex items-center gap-2 px-3 py-2 text-sm text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
           >
-            <Github className="w-4 h-4" /> GitHub
+            <GitFork className="w-4 h-4" /> GitHub
           </a>
           <a
             href="https://www.npmjs.com/package/bd-geo-info"

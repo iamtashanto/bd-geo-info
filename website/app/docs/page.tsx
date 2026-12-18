@@ -1,13 +1,15 @@
+import { createMetadata } from '@/lib/metadata';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { DocsSidebar } from '@/components/docs/docs-sidebar';
 import { docsNav } from '@/lib/docs-data';
 import { ArrowRight, BookOpen } from 'lucide-react';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createMetadata({
   title: 'Documentation',
   description: 'Complete documentation for the bd-geo-info package — installation, API reference, React components, and examples.',
-};
+  path: '/docs',
+});
 
 export default function DocsPage() {
   return (

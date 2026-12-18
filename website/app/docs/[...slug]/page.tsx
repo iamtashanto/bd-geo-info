@@ -1,3 +1,4 @@
+import { createMetadata } from '@/lib/metadata';
 import { notFound } from 'next/navigation';
 import { DocsSidebar } from '@/components/docs/docs-sidebar';
 import { DocsToc } from '@/components/docs/docs-toc';
@@ -8,7 +9,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { Metadata } from 'next';
 
 interface Props {
-  params: { slug: string[] };
+  params: Promise<{ slug: string[] }>;
 }
 
 export async function generateStaticParams() {
@@ -19,12 +20,10 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const doc = findDocBySlug(params.slug);
+  const { slug } = await params;
+  const doc = findDocBySlug(slug);
   if (!doc) return { title: 'Not Found' };
-  return {
-    title: doc.title,
-    description: doc.description,
-  };
+  return createMetadata({ title: doc.title, description: doc.description, path: doc.href });
 }
 
 // Inline doc content map
@@ -41,7 +40,7 @@ function getDocContent(slug: string[]): React.ReactNode {
         </p>
         <h2 id="what-is-it">What is bd-geo-info?</h2>
         <p>
-          The library exposes async functions to retrieve divisions, districts, upazilas, unions, and postcodes.
+          The JavaScript package exposes functions to retrieve divisions, districts, upazilas, unions, postcodes, and named places. See the <Link href="/packages">package directory</Link> for other languages.
           It ships in both CJS and ESM formats and works in every modern JavaScript runtime.
         </p>
         <h2 id="coverage">Data Coverage</h2>
@@ -484,11 +483,12 @@ if (unions.length === 0) {
   return contents[key] || null;
 }
 
-export default function DocSlugPage({ params }: Props) {
-  const doc = findDocBySlug(params.slug);
+export default async function DocSlugPage({ params }: Props) {
+  const { slug } = await params;
+  const doc = findDocBySlug(slug);
   if (!doc) notFound();
 
-  const content = getDocContent(params.slug);
+  const content = getDocContent(slug);
   if (!content) notFound();
 
   const { prev, next } = getAdjacentDocs(doc.href);
@@ -501,11 +501,8 @@ export default function DocSlugPage({ params }: Props) {
           {/* Breadcrumb */}
           <div className="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400 mb-6">
             <Link href="/docs" className="hover:text-slate-900 dark:hover:text-white">Docs</Link>
-            {params.slug.slice(0, -1).map((part) => (
-              <>
-                <span key={part + '-sep'}>/</span>
-                <span key={part} className="capitalize">{part.replace(/-/g, ' ')}</span>
-              </>
+            {slug.slice(0, -1).map((part) => (
+              <span key={part} className="flex gap-2 capitalize"><span>/</span>{part.replace(/-/g, ' ')}</span>
             ))}
             <span>/</span>
             <span className="text-slate-900 dark:text-white font-medium">{doc.title}</span>

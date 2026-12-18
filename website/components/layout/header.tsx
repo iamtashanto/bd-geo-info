@@ -2,19 +2,12 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { MapPin, Github, Package, Menu, X, Coffee } from 'lucide-react';
+import { MapPin, GitFork, Package, Menu, X, Coffee } from 'lucide-react';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { MobileNav } from '@/components/layout/mobile-nav';
 import { useState } from 'react';
 
-const navLinks = [
-  { href: '/docs', label: 'Docs' },
-  { href: '/api-reference', label: 'API Reference' },
-  { href: '/playground', label: 'Playground' },
-  { href: '/explorer', label: 'Explorer' },
-  { href: '/examples', label: 'Examples' },
-  { href: '/changelog', label: 'Changelog' },
-];
+import { navLinks } from '@/lib/navigation';
 
 export function Header() {
   const pathname = usePathname();
@@ -40,7 +33,7 @@ export function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href))
+                  className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href + '/'))
                       ? 'text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60'
                       : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800'
                     }`}
@@ -68,7 +61,7 @@ export function Header() {
                 className="hidden sm:flex p-2 rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
                 aria-label="GitHub repository"
               >
-                <Github className="w-4 h-4" />
+                <GitFork className="w-4 h-4" />
               </a>
               <a
                 href="https://www.npmjs.com/package/bd-geo-info"
@@ -85,6 +78,8 @@ export function Header() {
                 className="md:hidden p-2 rounded-md text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
                 onClick={() => setMobileOpen(!mobileOpen)}
                 aria-label="Toggle menu"
+                aria-expanded={mobileOpen}
+                aria-controls="mobile-navigation"
               >
                 {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>

@@ -20,6 +20,8 @@ Divisions · Districts · Upazilas · Unions · Postcodes — bilingual (EN / �
 
 
 
+[All packages](https://bdgeoinfo.tashanto.com/packages) · [Postcode lookup](https://bdgeoinfo.tashanto.com/postcodes) · [Datasets and sources](https://bdgeoinfo.tashanto.com/data)
+
 ## Overview
 
 `bd-geo-info` provides structured, hierarchical geographical data for Bangladesh. The **core is 100% framework-agnostic** — it works in React, Vue, Angular, Svelte, NestJS, Express, Next.js, plain Node.js, Bun, Deno, or anywhere JavaScript runs.

@@ -1,14 +1,16 @@
 import Link from 'next/link';
-import { MapPin, Github, Package, Heart, ExternalLink, Globe } from 'lucide-react';
+import { MapPin, GitFork, Package, Heart, ExternalLink, Globe } from 'lucide-react';
 
 const footerLinks = {
   Documentation: [
     { label: 'Introduction', href: '/docs/introduction' },
-    { label: 'Installation', href: '/docs/installation' },
+    { label: 'All packages', href: '/packages' },
     { label: 'Quick Start', href: '/docs/quick-start' },
     { label: 'API Reference', href: '/api-reference' },
   ],
   Explore: [
+    { label: 'Postcode lookup', href: '/postcodes' },
+    { label: 'Dataset downloads', href: '/data' },
     { label: 'Playground', href: '/playground' },
     { label: 'Explorer', href: '/explorer' },
     { label: 'Examples', href: '/examples' },
@@ -34,7 +36,7 @@ export function Footer() {
               bd-geo-info
             </Link>
             <p className="text-sm text-slate-500 dark:text-slate-400 max-w-sm leading-relaxed mb-4">
-              Comprehensive Bangladesh geographical data library — divisions, districts, upazilas, unions, and postal codes for JavaScript & TypeScript.
+              Bangladesh address data in English and Bangla. Offline libraries, postcode lookup, and open data downloads.
             </p>
             <div className="flex items-center gap-3">
               <a
@@ -53,7 +55,7 @@ export function Footer() {
                 className="p-2 rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors"
                 aria-label="GitHub"
               >
-                <Github className="w-4 h-4" />
+                <GitFork className="w-4 h-4" />
               </a>
               <a
                 href="https://www.npmjs.com/package/bd-geo-info"

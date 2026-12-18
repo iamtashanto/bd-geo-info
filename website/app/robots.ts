@@ -1,4 +1,5 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from 'next';
+import { siteConfig } from '@/lib/metadata';
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -6,7 +7,7 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: 'https://bdgeoinfo.tashanto.com/sitemap.xml',
+    sitemap: `${siteConfig.url}/sitemap.xml`,
   };
 }
 

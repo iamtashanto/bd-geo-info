@@ -1,16 +1,27 @@
+import { createMetadata } from '@/lib/metadata';
 import type { Metadata } from 'next';
 import { Tag, CheckCircle } from 'lucide-react';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createMetadata({
   title: 'Changelog',
   description: 'Release history and changelog for bd-geo-info npm package.',
-};
+  path: '/changelog',
+});
 
 const releases = [
   {
-    version: '5.3.2',
+    version: '5.3.3',
     date: '2026-12',
     badge: 'Latest',
+    badgeColor: 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400',
+    changes: [
+      { type: 'fix', text: 'Address validation now requires exact area names or IDs, resolves shared names within the selected parent area, and checks postcode district and division.' },
+    ],
+  },
+  {
+    version: '5.3.2',
+    date: '2026-12',
+    badge: '',
     badgeColor: 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400',
     changes: [
       { type: 'fix', text: 'Reconciled union assignments with government gazettes and corrected postal and place records' },

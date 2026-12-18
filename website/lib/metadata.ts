@@ -1,13 +1,9 @@
 import type { Metadata } from 'next';
 
-const baseUrl = 'https://bdgeoinfo.tashanto.com';
-
 export const siteConfig = {
   name: 'bd-geo-info',
-  description:
-    'A lightweight TypeScript library with bilingual geographical data for Bangladesh — divisions, districts, upazilas, unions, postcodes.',
-  url: baseUrl,
-  ogImage: `${baseUrl}/og-image.png`,
+  description: 'Bangladesh address data, postcode lookup, and open-source SDKs for JavaScript, Dart, Flutter, PHP, Python, and Go. Browse in English and বাংলা.',
+  url: 'https://bdgeoinfo.tashanto.com',
   github: 'https://github.com/iamtashanto/bd-geo-info',
   npm: 'https://www.npmjs.com/package/bd-geo-info',
   support: 'https://www.supportkori.com/iamtashanto',
@@ -15,27 +11,28 @@ export const siteConfig = {
 
 export function createMetadata({
   title,
-  description,
-  path = '',
+  description = siteConfig.description,
+  path = '/',
 }: {
   title: string;
   description?: string;
   path?: string;
 }): Metadata {
+  const url = new URL(path, siteConfig.url).href;
+  const image = new URL('/opengraph-image', siteConfig.url).href;
   return {
     title,
-    description: description ?? siteConfig.description,
+    description,
+    alternates: { canonical: url },
     openGraph: {
+      type: 'website',
       title,
-      description: description ?? siteConfig.description,
-      url: `${baseUrl}${path}`,
-      images: [{ url: siteConfig.ogImage, width: 1200, height: 630 }],
+      description,
+      url,
+      siteName: siteConfig.name,
+      locale: 'en_BD',
+      images: [{ url: image, width: 1200, height: 630, alt: 'bd-geo-info Bangladesh Address Data' }],
     },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description: description ?? siteConfig.description,
-    },
+    twitter: { card: 'summary_large_image', title, description, images: [image] },
   };
 }
-

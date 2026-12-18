@@ -1,10 +1,12 @@
+import { createMetadata } from '@/lib/metadata';
 import type { Metadata } from 'next';
 import { LocationPlayground } from '@/components/playground/location-playground';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createMetadata({
   title: 'Playground',
   description: 'Interactively explore Bangladesh geographical data — division, district, upazila, and union selector with bilingual support.',
-};
+  path: '/playground',
+});
 
 export default function PlaygroundPage() {
   return (

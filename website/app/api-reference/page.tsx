@@ -1,10 +1,12 @@
+import { createMetadata } from '@/lib/metadata';
 import type { Metadata } from 'next';
 import { CodeBlock } from '@/components/docs/code-block';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = createMetadata({
   title: 'API Reference',
-  description: 'Complete API reference for all bd-geo-info functions — getDivisions, getDistricts, getUpazilas, getUnions, getPostCodes, formatAddress, validatePostCode.',
-};
+  description: 'JavaScript API reference for administrative lookups, postcodes, address validation, named places, and search.',
+  path: '/api-reference',
+});
 
 const apis = [
   {
@@ -73,6 +75,31 @@ const empty = await getUnions('530', 'en'); // []`,
 // [{ division_id: '3', district_id: '47', upazila: 'Mirpur', postOffice: 'Mirpur-10', postCode: '1216' }, ...]`,
   },
   {
+    name: 'getPlaces',
+    signature: `getPlaces({ query?, upazila?, district?, kind?, limit? }): Promise<Place[]>`,
+    description: 'Search the named-place gazetteer by English or Bangla name, area ID, or place type. Results include latitude, longitude, district ID, and upazila ID when known. Credit GeoNames where you display these records.',
+    params: [
+      { name: 'query', type: 'string', default: '—', desc: 'Name or part of a name in English or Bangla' },
+      { name: 'upazila / district', type: 'string', default: '—', desc: 'Administrative ID. Upazila takes precedence when both are supplied.' },
+      { name: 'kind / limit', type: 'PlaceKind / number', default: 'all / 50', desc: 'Filter by feature type and cap returned rows' },
+    ],
+    example: `import { getPlaces } from 'bd-geo-info';
+
+const places = await getPlaces({ query: 'কুয়াকাটা', limit: 3 });`,
+  },
+  {
+    name: 'validateAddress',
+    signature: `validateAddress(data: AddressFormData): AddressValidationResult`,
+    description: 'Validates supplied area IDs or exact names, their parent relationships, and whether a known postcode belongs to the selected division and district. Validate required fields separately.',
+    params: [
+      { name: 'data', type: 'AddressFormData', default: '—', desc: 'Optional division, district, upazila, union, postCode, and street properties' },
+    ],
+    example: `import { validateAddress } from 'bd-geo-info';
+
+validateAddress({ district: 'Dhaka', postCode: '1205' }).valid; // true
+validateAddress({ district: 'Sylhet', postCode: '1205' }).valid; // false`,
+  },
+  {
     name: 'formatAddress',
     signature: `formatAddress(
   division: string,
@@ -99,7 +126,7 @@ const empty = await getUnions('530', 'en'); // []`,
   {
     name: 'validatePostCode',
     signature: `validatePostCode(postCode: string): boolean`,
-    description: 'Validates that a string is a valid Bangladesh postcode — exactly 4 numeric digits.',
+    description: 'Checks for exactly four ASCII digits. Use validateAddress for database membership and district checks.',
     params: [
       { name: 'postCode', type: 'string', default: '—', desc: 'The postcode string to validate' },
     ],

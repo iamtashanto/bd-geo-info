@@ -1,0 +1,38 @@
+name: Website checks
+
+on:
+  pull_request:
+    paths: ['website/**', 'src/**', 'audit/**', 'package.json', '.github/workflows/website.yml']
+  push:
+    branches: [main]
+    paths: ['website/**', 'src/**', 'audit/**', 'package.json', '.github/workflows/website.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: website
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - name: Check the built pages and dataset downloads
+        run: |
+          npm run start -- --hostname 127.0.0.1 --port 3100 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:3100/robots.txt >/dev/null; then break; fi
+            sleep 1
+          done
+          node scripts/verify-site.mjs http://127.0.0.1:3100

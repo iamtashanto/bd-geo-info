@@ -8,9 +8,19 @@ export const metadata: Metadata = {
 
 const releases = [
   {
+    version: '5.3.2',
+    date: '2026-12',
+    badge: 'Latest',
+    badgeColor: 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400',
+    changes: [
+      { type: 'fix', text: 'Reconciled union assignments with government gazettes and corrected postal and place records' },
+      { type: 'feat', text: 'Added 28 unions, 31 postcodes and 2,018 named places in the audited snapshot' },
+    ],
+  },
+  {
     version: '5.3.1',
     date: '2026-11',
-    badge: 'Latest',
+    badge: '',
     badgeColor: 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400',
     changes: [
       { type: 'fix', text: 'Resolved Node.js ESM loader errors (ERR_UNSUPPORTED_DIR_IMPORT & ERR_MODULE_NOT_FOUND) with explicit import extensions across all entrypoints' },
@@ -117,7 +127,7 @@ export default function ChangelogPage() {
       <div className="mb-10">
         <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-4">Changelog</h1>
         <p className="text-slate-600 dark:text-slate-400">
-          Release history for <code className="code-inline">bd-geo-info</code>. Package version: <strong>5.3.1</strong>.
+          Release history for <code className="code-inline">bd-geo-info</code>. Package version: <strong>5.3.2</strong>.
         </p>
       </div>
 

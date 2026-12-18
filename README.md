@@ -26,7 +26,7 @@ Divisions · Districts · Upazilas · Unions · Postcodes — bilingual (EN / �
 
 React UI components are available as an opt-in subpath (`bd-geo-info/react`) so non-React projects never pay the cost of pulling in React.
 
-**Coverage:** 8 divisions · 64 districts · 610 upazila/thana entries (including 107 metropolitan thanas) · 4,540 unions · 1,324 postcodes.
+**Coverage:** 8 divisions · 64 districts · 610 subdistrict lookup entries, including 500 official upazilas · 4,568 unions · 1,355 postcodes · 49,831 named places.
 
 Metropolitan thanas (Dhaka, Chattogram, Rajshahi, Khulna, Sylhet, Rangpur, Gazipur, Narayanganj and Barishal city corporations) are included as thana-level entries. They do not have a rural `union` list.
 
@@ -1002,22 +1002,10 @@ Made with ❤️ for Bangladesh 🇧🇩
 
 
 ---
-## 📊 Data Sources & Provenance
+## Data Sources and Provenance
 
-The geographic data shipped with **bd-geo-info** is derived from official government publications:
+The December 2026 snapshot was checked against the Bangladesh National Portal, government gazettes, Bangladesh Post, GeoNames and the BBS/OCHA boundary release. The [dataset audit](audit/2026-12-18.md) records the checks, changes and open source disagreements. Package IDs are stable package keys.
 
-| Resource | Official source | Last verified |
-|---|---|---|
-| Divisions, Districts, Upazilas | Bangladesh Bureau of Statistics (BBS) – *Geographic Codebook* (2025) | 2026‑09‑15 |
-| Unions | BBS – *Union Code List* (2025) | 2026‑09‑15 |
-| Post Offices | BBS – *Post Office Directory* (2025) | 2026‑09‑15 |
-| Villages (planned) | BBS – *Village List* (2025) – **Pending integration** | N/A |
-
-Each JSON file includes a top‑level `lastUpdated` timestamp (ISO 8601) that is updated automatically during the release process.  
-
-> **Why this matters** – Consumers can programmatically verify data freshness and provenance, fulfilling the “Data provenance” recommendation.
-
----
 ## ✅ Data Validation
 
 A CI‑integrated validation script checks:

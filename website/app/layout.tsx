@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     template: '%s | bd-geo-info',
   },
   description:
-    'Complete Bangladesh geographical data for JavaScript & TypeScript — 8 divisions, 64 districts, 610 upazilas/thanas, 4,540 unions, 1,324 postcodes. Developed by TA Shanto.',
+    'Complete Bangladesh geographical data for JavaScript & TypeScript — 8 divisions, 64 districts, 610 subdistrict lookup entries, 4,568 unions, 1,355 postcodes. Developed by TA Shanto.',
   keywords: [
     'bangladesh geographical data',
     'bangladesh npm package',

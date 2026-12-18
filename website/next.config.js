@@ -8,6 +8,10 @@ const nextConfig = {
   },
   transpilePackages: ['bd-geo-info'],
   webpack: (config) => {
+    config.resolve.extensionAlias = {
+      ...config.resolve.extensionAlias,
+      '.js': ['.js', '.ts', '.tsx'],
+    };
     config.resolve.alias = {
       ...config.resolve.alias,
       'bd-geo-info': path.resolve(__dirname, '../src/index.ts'),

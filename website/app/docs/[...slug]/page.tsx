@@ -48,9 +48,9 @@ function getDocContent(slug: string[]): React.ReactNode {
         <ul>
           <li><strong>8 Divisions</strong></li>
           <li><strong>64 Districts</strong></li>
-          <li><strong>610 Upazilas</strong> (including 107 metropolitan thanas)</li>
-          <li><strong>4,540 Unions</strong></li>
-          <li><strong>1,324 Postcodes</strong></li>
+          <li><strong>610 subdistrict lookup entries</strong> (including 500 official upazilas)</li>
+          <li><strong>4,568 Unions</strong></li>
+          <li><strong>1,355 Postcodes</strong></li>
         </ul>
         <h2 id="why">Why bd-geo-info?</h2>
         <ul>
@@ -143,8 +143,8 @@ validatePostCode('abc');  // false`}
         <ul>
           <li><strong>Division (বিভাগ)</strong> — top level, 8 total</li>
           <li><strong>District (জেলা)</strong> — 64 total, each belongs to a division</li>
-          <li><strong>Upazila / Thana (উপজেলা/থানা)</strong> — 610 total (incl. 107 metro thanas)</li>
-          <li><strong>Union (ইউনিয়ন)</strong> — 4,540 total; metro thanas have no unions</li>
+          <li><strong>Upazila / Thana (উপজেলা/থানা)</strong> — 610 total (including 500 official upazilas)</li>
+          <li><strong>Union (ইউনিয়ন)</strong> — 4,568 total; metro thanas have no unions</li>
         </ul>
       </article>
     ),

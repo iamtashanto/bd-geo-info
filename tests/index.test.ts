@@ -79,6 +79,21 @@ describe('bd-geo-info core functionality', () => {
     expect(places[0].name.toLowerCase()).toBe('kuakata');
   });
 
+  it('preserves IDs when official union assignments change', () => {
+    expect(getUnionsSync('501')).toHaveLength(6);
+    expect(getUnionsSync('501')).toEqual(expect.arrayContaining([
+      expect.objectContaining({ id: '779', upazilla_id: '501' }),
+    ]));
+    expect(getUnionsSync('77').some(union => union.id === '779')).toBe(false);
+    expect(findLocation('Bhully', ['upazila'])?.id).toBe('498');
+  });
+
+  it('looks up audited postcode corrections and new codes', async () => {
+    expect((await getPostCodes('47')).find(row => row.postCode === '1205')?.postOffice)
+      .toBe('New Market TSO');
+    expect((await getPostCodes('1')).some(row => row.postCode === '3506')).toBe(true);
+  });
+
   it('should calculate distance between coordinates', () => {
     const dist = distanceBetween(
       { latitude: 23.8103, longitude: 90.4125 }, // Dhaka

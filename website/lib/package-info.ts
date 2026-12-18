@@ -1,8 +1,8 @@
 export const packageInfo = {
   name: 'bd-geo-info',
-  version: '5.3.1',
+  version: '5.3.2',
   description:
-    'Bangladesh geo address library — division, district, upazila (thana), union, village, postal code and BBS geocode lookup with Bangla/English names.',
+    'Bangladesh geo address library — division, district, upazila (thana), union, village, postal code and place lookup with Bangla/English names.',
   license: 'MIT',
   author: 'TA Shanto',
   authorEmail: 'iamtashanto@gmail.com',
@@ -15,8 +15,9 @@ export const packageInfo = {
     divisions: 8,
     districts: 64,
     upazilas: 610,
-    unions: 4540,
-    postcodes: 1324,
+    unions: 4568,
+    postcodes: 1355,
+    places: 49831,
   },
 };
 

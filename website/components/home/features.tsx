@@ -52,7 +52,7 @@ const features = [
     icon: Database,
     title: 'Comprehensive Data',
     description:
-      '8 divisions · 64 districts · 610 upazilas (incl. metro thanas) · 4,540 unions · 1,324 postcodes. From official BBS sources.',
+      '8 divisions · 64 districts · 610 subdistrict lookup entries · 4,568 unions · 1,355 postcodes. Audited against government records and GeoNames.',
     color: 'text-green-500',
     bg: 'bg-green-50 dark:bg-green-900/20',
   },
@@ -129,8 +129,8 @@ export function Features() {
             { value: '8', label: 'Divisions' },
             { value: '64', label: 'Districts' },
             { value: '610', label: 'Upazilas' },
-            { value: '4,540', label: 'Unions' },
-            { value: '1,324', label: 'Postcodes' },
+            { value: '4,568', label: 'Unions' },
+            { value: '1,355', label: 'Postcodes' },
           ].map((stat) => (
             <div
               key={stat.label}

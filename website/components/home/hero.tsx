@@ -31,9 +31,9 @@ export function Hero() {
               A lightweight, zero-dependency TypeScript library with bilingual (EN / বাংলা) geographical data, instant all-Bangladesh search, address validation and coordinate utilities —{' '}
               <strong className="text-slate-800 dark:text-slate-200">8 divisions</strong>,{' '}
               <strong className="text-slate-800 dark:text-slate-200">64 districts</strong>,{' '}
-              <strong className="text-slate-800 dark:text-slate-200">610 upazilas</strong>,{' '}
-              <strong className="text-slate-800 dark:text-slate-200">4,540 unions</strong>, and{' '}
-              <strong className="text-slate-800 dark:text-slate-200">1,324 postcodes</strong>.
+              <strong className="text-slate-800 dark:text-slate-200">610 subdistrict lookup entries</strong>,{' '}
+              <strong className="text-slate-800 dark:text-slate-200">4,568 unions</strong>, and{' '}
+              <strong className="text-slate-800 dark:text-slate-200">1,355 postcodes</strong>.
             </p>
 
             {/* Install command */}

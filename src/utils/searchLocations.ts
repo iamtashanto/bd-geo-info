@@ -8,6 +8,8 @@ import type { LocationSearchResult, LocationTree, SearchLocationsOptions } from 
 
 const aliases: Record<string, string> = {
   barishal: 'barisal',
+  bhully: 'bhulli',
+  'ভুল্লী': 'ভূল্লী',
   chittagong: 'chattagram',
   comilla: 'cumilla',
   jessore: 'jashore',

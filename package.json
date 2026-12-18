@@ -1,6 +1,6 @@
 {
   "name": "bd-geo-info",
-  "version": "5.3.2",
+  "version": "5.3.3",
   "description": "Offline Bangladesh geography and addresses with bilingual administrative areas, postal codes, and named places.",
   "main": "./dist/cjs/index.js",
   "module": "./dist/esm/index.js",

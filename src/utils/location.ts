@@ -2,36 +2,43 @@ import divisionsData from '../data/bd-divisions.json';
 import districtsData from '../data/bd-districts.json';
 import type { AddressFormData } from '../types/index.js';
 import type { AddressValidationResult, Coordinates, LocationSearchResult } from '../types/search.js';
-import { findLocation } from './searchLocations.js';
+import { matchExactLocations } from './searchLocations.js';
 
 export function validateAddress(data: AddressFormData): AddressValidationResult {
   const errors: AddressValidationResult['errors'] = {};
-  const locations: Partial<Record<LocationSearchResult['type'], LocationSearchResult | undefined>> = {};
-  const check = (field: keyof AddressFormData, type: LocationSearchResult['type']) => {
-    const value = data[field];
-    if (value) {
-      locations[type] = findLocation(String(value), [type]);
-      if (!locations[type]) errors[field] = `Unknown ${type}: ${value}`;
-    }
-  };
-  check('division', 'division');
-  check('district', 'district');
-  check('upazila', 'upazila');
-  check('union', 'union');
-  if (data.postCode) {
-    if (!/^\d{4}$/.test(data.postCode)) {
+  let selected: LocationSearchResult | undefined;
+  for (const type of ['division', 'district', 'upazila', 'union'] as const) {
+    const value = String(data[type] ?? '');
+    if (!value.trim()) continue;
+
+    const matches = matchExactLocations(value, type);
+    const parent = selected;
+    const match = matches.find((area) => !parent ||
+      (parent.type === 'division' && area.divisionId === parent.id) ||
+      (parent.type === 'district' && area.districtId === parent.id) ||
+      (parent.type === 'upazila' && area.upazilaId === parent.id),
+    );
+
+    if (match) selected = match;
+    else if (matches.length === 0) errors[type] = `Unknown ${type}: ${value}`;
+    else errors[type] = `${type} does not belong to the selected ${parent?.type}`;
+  }
+
+  const code = String(data.postCode ?? '');
+  if (code.trim()) {
+    const offices = matchExactLocations(code, 'postcode');
+    const division = selected?.type === 'division' ? selected.id : selected?.divisionId;
+    const district = selected?.type === 'district' ? selected.id : selected?.districtId;
+    if (!/^[0-9]{4}$/.test(code)) {
       errors.postCode = 'Postcode must contain exactly 4 digits';
-    } else if (!findLocation(data.postCode, ['postcode'])) {
-      errors.postCode = `Unknown postcode: ${data.postCode}`;
+    } else if (offices.length === 0) {
+      errors.postCode = `Unknown postcode: ${code}`;
+    } else if (!offices.some((office) =>
+      (!division || office.divisionId === division) && (!district || office.districtId === district),
+    )) {
+      errors.postCode = 'Postcode does not belong to the selected area';
     }
   }
-  const division = locations.division;
-  const district = locations.district;
-  const upazila = locations.upazila;
-  const union = locations.union;
-  if (division && district && district.divisionId !== division.id) errors.district = 'District does not belong to the selected division';
-  if (district && upazila && upazila.districtId !== district.id) errors.upazila = 'Upazila does not belong to the selected district';
-  if (upazila && union && union.upazilaId !== upazila.id) errors.union = 'Union does not belong to the selected upazila';
   return { valid: Object.keys(errors).length === 0, errors };
 }
 

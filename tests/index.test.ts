@@ -94,6 +94,15 @@ describe('bd-geo-info core functionality', () => {
     expect((await getPostCodes('1')).some(row => row.postCode === '3506')).toBe(true);
   });
 
+  it('validates exact administrative selections and postcode district membership', () => {
+    expect(validateAddress({ district: 'Dha' }).valid).toBe(false);
+    expect(validateAddress({ district: 'Dhaka', postCode: '1205' }).valid).toBe(true);
+    expect(validateAddress({ district: 'Sylhet', postCode: '1205' }).errors.postCode)
+      .toBe('Postcode does not belong to the selected area');
+    expect(validateAddress({ division: 'Sylhet', upazila: 'Dhamrai' }).errors.upazila).toBeDefined();
+    expect(validateAddress({ district: 'Dhaka', upazila: 'Nawabganj' }).valid).toBe(true);
+  });
+
   it('should calculate distance between coordinates', () => {
     const dist = distanceBetween(
       { latitude: 23.8103, longitude: 90.4125 }, // Dhaka

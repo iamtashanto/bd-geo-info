@@ -89,6 +89,15 @@ function buildResults(): LocationSearchResult[] {
 
 const allLocations = buildResults();
 
+export function matchExactLocations(value: string, type: LocationSearchResult['type']): LocationSearchResult[] {
+  const normalized = normalizedAliases(value);
+  if (!normalized) return [];
+  return allLocations.filter((location) =>
+    location.type === type &&
+    [location.id, location.name, location.bn_name].some((term) => normalizedAliases(term) === normalized),
+  );
+}
+
 export function searchLocations(options: SearchLocationsOptions): LocationSearchResult[] {
   const query = options.query.trim();
   if (!query) return [];

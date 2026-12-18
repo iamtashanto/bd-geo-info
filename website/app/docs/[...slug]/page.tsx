@@ -150,13 +150,13 @@ validatePostCode('abc');  // false`}
     'location-ids': (
       <article className="prose-custom">
         <h1>Location IDs</h1>
-        <p className="lead">Every location entity has a unique numeric string ID assigned by the Bangladesh Bureau of Statistics (BBS).</p>
+        <p className="lead">Administrative IDs are stable package keys. Each ID is unique within its administrative level.</p>
         <CodeBlock language="typescript" code={`// ID examples
 const divisionId = '3';    // Dhaka Division
 const districtId = '47';   // Dhaka District
-const upazilaId  = '530';  // Mirpur Thana
+const upazilaId  = '365';  // Savar Upazila
 const unionId    = '3272'; // Birulia Union`} />
-        <p>IDs are passed as strings to all API functions to maintain compatibility with BBS source data.</p>
+        <p>Pass these IDs as strings when calling the SDKs. The package uses its own keys across releases and languages.</p>
       </article>
     ),
     'data-structure': (
@@ -244,7 +244,7 @@ const unionId    = '3272'; // Birulia Union`} />
         <p className="lead">Returns postcodes for a district, optionally filtered by upazila name.</p>
         <CodeBlock language="typescript" code={`getPostCodes(districtId: string | null, upazila?: string): Promise<PostCode[]>`} />
         <CodeBlock language="typescript" code={`const codes = await getPostCodes('47');
-// [{ district_id: '47', upazila: 'Mirpur', postOffice: 'Mirpur-10', postCode: '1216', ... }]`} />
+// [{ district_id: '47', upazila: 'Mirpur', postOffice: 'Mirpur TSO', postCode: '1216', ... }]`} />
       </article>
     ),
     'api/search': (
@@ -298,14 +298,14 @@ const nearest = findNearestLocation({ latitude: 23.81, longitude: 90.41 });`} />
   street: string,
   language?: 'en' | 'bn'
 ): Promise<string>`} />
-        <CodeBlock language="typescript" code={`const address = await formatAddress('3', '47', '530', '3272', '1216', '12/A Road 5', 'en');
-// "12/A Road 5, Birulia, Mirpur, Dhaka-1216, Dhaka"`} />
+        <CodeBlock language="typescript" code={`const address = await formatAddress('3', '47', '365', '3272', '1340', '12/A Road 5', 'en');
+// "12/A Road 5, Birulia, Savar, Dhaka-1340, Dhaka"`} />
       </article>
     ),
     'api/validate-postcode': (
       <article className="prose-custom">
         <h1>validatePostCode</h1>
-        <p className="lead">Validates that a string is a valid Bangladesh postcode (4 digits).</p>
+        <p className="lead">Checks the four-digit ASCII format. Use <Link href="/docs/api/validate-address">validateAddress</Link> to check whether a supplied postcode is known and belongs to the selected area.</p>
         <CodeBlock language="typescript" code={`validatePostCode(postCode: string): boolean`} />
         <CodeBlock language="typescript" code={`validatePostCode('1207'); // true
 validatePostCode('12');   // false — too short

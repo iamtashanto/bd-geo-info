@@ -72,7 +72,7 @@ const empty = await getUnions('530', 'en'); // []`,
       { name: 'upazila', type: 'string', default: 'undefined', desc: 'Optional upazila name filter' },
     ],
     example: `const codes = await getPostCodes('47');
-// [{ division_id: '3', district_id: '47', upazila: 'Mirpur', postOffice: 'Mirpur-10', postCode: '1216' }, ...]`,
+// [{ division_id: '3', district_id: '47', upazila: 'Mirpur', postOffice: 'Mirpur TSO', postCode: '1216' }, ...]`,
   },
   {
     name: 'getPlaces',
@@ -120,8 +120,8 @@ validateAddress({ district: 'Sylhet', postCode: '1205' }).valid; // false`,
       { name: 'street', type: 'string', default: '—', desc: 'Street address' },
       { name: 'language', type: "'en' | 'bn'", default: "'en'", desc: 'Output language' },
     ],
-    example: `const addr = await formatAddress('3', '47', '365', '3272', '1216', '12/A Road 5', 'en');
-// "12/A Road 5, Birulia, ..., Dhaka-1216, Dhaka"`,
+    example: `const addr = await formatAddress('3', '47', '365', '3272', '1340', '12/A Road 5', 'en');
+// "12/A Road 5, Birulia, Savar, Dhaka-1340, Dhaka"`,
   },
   {
     name: 'validatePostCode',
